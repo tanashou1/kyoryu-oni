@@ -7,11 +7,11 @@
   <title>きょうりゅう どこかな？</title>
   <link rel="stylesheet" href="clear-v5.css">
   <link rel="stylesheet" href="explore-v6.css?v=9">
-  <link rel="stylesheet" href="find-v8.css">
+  <link rel="stylesheet" href="find-v8.css?v=10">
   <script defer src="wildlife-cg-v3.js"></script>
   <script defer src="clear-v5.js?v=9"></script>
-  <script defer src="jurassic-v8.js"></script>
-  <script defer src="find-v8.js"></script>
+  <script defer src="jurassic-v8.js?v=10"></script>
+  <script defer src="find-v8.js?v=10"></script>
 <link rel="manifest" href="app.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,11 +19,12 @@
 <script src="app.js"></script></head>
 <body class="find-page">
   <main class="app">
-    <header><a href="./?v=9">← メニュー</a></header>
+    <header><a href="./?v=9">← メニュー</a><button id="book" type="button">📖 ずかん</button></header>
     <h1>きょうりゅう どこかな？</h1>
     <p class="hint">みつけたら タッチ！</p>
     <section id="field" aria-label="ジュラ紀の かくれんぼ">
       <canvas id="jurassic" aria-hidden="true"></canvas>
+      <strong id="name-tag" hidden></strong>
       <div id="spots"></div>
       <div id="peek" hidden aria-hidden="true"></div>
       <span id="ripple" hidden aria-hidden="true"></span>
@@ -31,5 +32,9 @@
     <p id="feedback" class="feedback" role="status"></p>
     <div id="progress" class="progress" aria-label="すすみぐあい"></div>
   </main>
+  <dialog id="album" aria-label="きょうりゅう ずかん">
+    <form method="dialog"><strong>📖 ずかん</strong><button>とじる</button></form>
+    <div></div>
+  </dialog>
 </body>
 </html>

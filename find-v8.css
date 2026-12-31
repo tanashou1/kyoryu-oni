@@ -78,3 +78,34 @@
 @media (prefers-reduced-motion: reduce) {
   #ripple, #peek { animation: none; }
 }
+.find-page header,#album form {display:flex;align-items:center;justify-content:space-between}
+#book {padding:0 13px;font:inherit;font-weight:800;min-height:44px;cursor:pointer}
+#name-tag {position:absolute;top:4%;left:50%;transform:translateX(-50%);background:#fffdf1ed;color:#155755;
+  white-space:nowrap;border-radius:99px;padding:6px 14px;box-shadow:0 4px #175b5340;font-size:clamp(15px,3vw,24px)}
+#album {width:min(94vw,630px);max-width:none;padding:0 14px 16px;max-height:86svh}
+#album form {position:sticky;top:0;background:#fff9e7;padding:10px 0;font-size:20px}
+#album div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,44%),1fr));gap:10px}
+#album figure {margin:0;padding:6px 0;background:white;border-radius:18px;box-shadow:0 3px #c8dfcd;text-align:center;font-size:clamp(10px,2.8vw,13px);font-weight:800}
+#album canvas {display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:no-preference){
+  #name-tag {animation:pop-name .35s ease-out}
+  @keyframes pop-name {from{transform:translate(-50%,-45%) scale(.6);opacity:0}}
+}
+@media (orientation:landscape) and (max-height:540px){
+  .find-page .app{display:grid;grid-template-columns:28% 1fr;gap:6px;align-items:center;padding:6px 10px}
+  .find-page header{flex-direction:column;gap:9px}
+  .find-page h1{font-size:clamp(16px,3vw,24px)}
+  .find-page #field{grid-column:2;grid-row:1/5;width:min(100%,calc((100svh - 20px)*1.65))}
+  .find-page #progress{margin:0}
+}
+@media (orientation:portrait) and (max-width:600px) {
+  .find-page .app{padding-inline:8px}
+  .find-page #field{aspect-ratio:.81}
+  .find-page h1{font-size:clamp(20px,6vw,28px);margin:12px auto 5px}
+}
+@media (orientation:portrait) and (max-height:700px) {
+  .find-page #field{aspect-ratio:auto;height:min(114vw,calc(100svh - 185px))}
+}
+@media (orientation:landscape) and (max-height:540px){
+  .find-page h1{font-size:clamp(15px,2.1vw,21px)}
+}

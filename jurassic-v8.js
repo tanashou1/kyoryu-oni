@@ -153,15 +153,132 @@ window.Jurassic = (() => {
     fern(ctx, -68, 2, .44, '#7b9257');
   }
 
+  function crystals(ctx) {
+    ellipse(ctx,'#69394e55',0,0,108,16);
+    for(const [x,y,angle] of [[-60,80,-.47],[37,107,.34],[-15,136,-.15],[1,78,.19],[65,59,.59],[-52,53,-.62]]){
+      ctx.save();
+      ctx.translate(x,4);
+      ctx.rotate(angle);
+      ctx.scale(.95,y/100);
+      shape(ctx,gradient(ctx,-100,0,'#ffcada','#8c538a'),'M-24 0V-69L0-100L24-69V0Z');
+      shape(ctx,'#fff4daae','M-24-69L0-100L-5-64Z');
+      shape(ctx,'#723f8299','M-5-64L24-69V0H-5Z');
+      shape(ctx,'#fff9ee80','M-21-64L-16-62L-20-16Z');
+      ctx.restore();
+    }
+    for(let i=0;i<9;i++) ellipse(ctx,i%2?'#8f5851':'#b97454',i*22-90,5,16,6+i%4);
+  }
+
+  function nest(ctx) {
+    ellipse(ctx,'#854d4055',0,0,117,21);
+    for(const [x,y,a] of [[-54,-53,-.35],[35,-52,.29],[-8,-66,.08]]){
+      ellipse(ctx,gradient(ctx,-111,-25,'#fffad9','#e6ad65'),x,y,33,46,a);
+      for(const [dx,dy,r] of [[-10,-22,7],[13,-4,9],[-3,8,5]])
+        ellipse(ctx,'#b7744799',x+dx,y+dy,r,r*1.2);
+    }
+    shape(ctx,'#94523a','M-113-58Q-11-36 113-56Q92 11 0 10Q-86 9-113-58Z');
+    for(let i=0;i<24;i++) ellipse(ctx,['#ffc066','#d0813f','#b76b32'][i%3],(i*43)%165-82,-42+i%5*9,30,4,Math.sin(i)*.36);
+  }
+
+  function fan(ctx) {
+    ellipse(ctx,'#996c4255',0,0,106,17);
+    for(let i=-5;i<=5;i++){
+      ctx.save();
+      ctx.rotate(i*.27);
+      ctx.scale(1,1.15-Math.abs(i)*.06);
+      shape(ctx,gradient(ctx,-110,0,i%2?'#9ed958':'#57be82','#136754'),'M0 2Q-44-64 0-115Q39-63 0 2Z');
+      shape(ctx,'#fffea454','M0-112Q39-63 0 2Z');
+      ctx.restore();
+    }
+    for(let i=-2;i<=2;i++) ellipse(ctx,'#ff9848',i*12,-16,8,16,i*.5);
+  }
+
+  function palm(ctx) {
+    shape(ctx,'#80513d','M-58 0Q1-93-45-205L-11-203Q47-86-8 4Z');
+    shape(ctx,'#c7884e','M-58 0Q1-93-45-205L-25-203Q22-94-37 0Z');
+    for(let i=0;i<8;i++) ellipse(ctx,'#603c3355',-12-(i-4)**2*1.2,-18-i*22,18,4,.15);
+    for(let i=-3;i<=3;i++){
+      ctx.save();ctx.translate(-29,-193);ctx.rotate(i*.71);
+      shape(ctx,i%2?'#287e60':'#419b55','M0 0Q-45-98 8-156L13-111L4-90L17-98Q39-33 0 0Z');
+      shape(ctx,'#c1db6a80','M0 0Q-45-98 8-156Z');
+      ctx.restore();
+    }
+    for(let i=0;i<3;i++)ellipse(ctx,'#985532',-45+i*16,-187-i%2*14,13,16);
+    fern(ctx,-37,5,.72,'#227959');
+  }
+
+  function lagoon(ctx) {
+    ellipse(ctx,'#fff8d2',0,-7,158,59);
+    ellipse(ctx,gradient(ctx,-60,45,'#238d9e','#69e1c5'),0,-7,151,54);
+    for(let i=0;i<12;i++) ellipse(ctx,'#ebfffcb0',i*71%208-104,i*17%71-44,8+i,2);
+    for(let i=0;i<3;i++){
+      ellipse(ctx,'#dcffffa8',-36+i*53,-53+i*5,35-i*3,2);
+    }
+    for(let i=0;i<6;i++) ellipse(ctx,'#f68e72',-99+Math.cos(i*1.047)*13,27+Math.sin(i*1.047)*8,16,6,i*1.047);
+  }
+
+  const scenes = [
+    {name:'もり', spots},
+    {name:'かざん',spots:[
+      ['すいしょう',.21,.51,crystals],['いわ',.74,.47,rock],
+      ['たまごの す',.18,.85,nest],['シダ',.79,.84,ferns],['たおれた き',.48,.72,log]
+    ]},
+    {name:'うみ',spots:[
+      ['ヤシの き',.21,.52,palm],['なみうちぎわ',.67,.43,lagoon],
+      ['いわ',.16,.84,rock],['いりえ',.78,.81,lagoon],['おおきな はっぱ',.46,.72,fan]
+    ]}
+  ];
+  for(const scene of scenes.slice(1)){
+    scene.spots = scene.spots.map(([name,x,y,cover])=>({name,x,y,cover,dx:36,dy:-4,water:cover===lagoon}));
+  }
+
+  function panorama(ctx,h,scene){
+    if(scene===scenes[0]) return landscape(ctx,h);
+    const sea=scene===scenes[2];
+    ctx.fillStyle=gradient(ctx,0,h*.4,sea?'#4bc7f5':'#b978ad',sea?'#fff9db':'#ffce78');
+    ctx.fillRect(0,0,width,h);
+    const sun=sea?732:253;
+    for(const r of [100,74,52]) ellipse(ctx,r===52?'#fff6b8':'#fff6b830',sun,h*.15,r,r);
+    for(let i=0;i<9;i++) ellipse(ctx,'#fff9ed83',i*147%950,h*(.06+i%4*.04),34+i*6,6+i%3*2);
+    ctx.save();ctx.scale(1,h/600);
+    if(sea){
+      shape(ctx,'#538e93','M0 157Q111 95 225 161Q260 137 342 172H0ZM720 170Q844 123 881 146L960 85V199Z');
+      shape(ctx,gradient(ctx,160,440,'#188bb7','#8bf1db'),'M0 164H960V600H0Z');
+      for(let i=0;i<95;i++)ellipse(ctx,'#ffffff75',i*227%960,167+i*19%210,9+i%22,1.8);
+      const beach='M0 242Q137 208 340 270T738 367Q878 386 960 310V600H0Z';
+      ctx.strokeStyle='#e7fffa';ctx.lineWidth=20;ctx.stroke(new Path2D(beach));
+      shape(ctx,gradient(ctx,245,600,'#fff0b5','#efa663'),beach);
+    }else{
+      shape(ctx,'#b46469','M0 171L100 115L323 220L730 188L850 92L960 168V600H0Z');
+      for(let i=0;i<8;i++)ellipse(ctx,'#ffe6d899',480+i*20,77-i*9,23+i*5,15+i*2);
+      shape(ctx,gradient(ctx,72,250,'#643f63','#aa5754'),'M100 248Q300 204 428 78L532 78Q627 189 895 257Z');
+      shape(ctx,'#fb6743','M428 78H532L610 145L540 112L563 161L508 103L480 154L466 110L343 167Z');
+      shape(ctx,'#ffcb55','M428 78H532L545 97L511 89L484 121L475 95L392 128Z');
+      shape(ctx,'#794653','M0 211L109 159L240 220L352 195L670 243L960 164V600H0Z');
+      shape(ctx,gradient(ctx,204,600,'#f6ad62','#ad5650'),'M0 215Q321 270 543 231T960 239V600H0Z');
+      shape(ctx,'#ffc67980','M0 519Q122 405 523 365T742 230Q937 322 585 390T214 600H0Z');
+    }
+    ctx.restore();
+    for(let i=0;i<155;i++){
+      const x=i*157%960,y=h*(.43+(i*173%550)/1000);
+      ellipse(ctx,i%2?'#88413630':'#fffbce68',x,y,3+i%9,1+i%4);
+    }
+    for(const x of [0,74,897,955]){
+      fern(ctx,x,h*.99,1.8,sea?'#116456':'#753849');
+      fern(ctx,x+15,h,1.4,sea?'#51a65c':'#db7437',-1);
+    }
+  }
+
   function animalPosition(spot, species) {
     const size = spot.cover === tree ? .92 : 1;
-    const dy = spot.cover === pond ? -80 - Dinos.mouth(species).y * size : spot.dy;
-    return { x: spot.dx, y: dy, size };
+    const dy = spot.water ? -65 - Dinos.mouth(species).y * size : spot.cover === pond ? Math.min(8,-80 - Dinos.mouth(species).y * size) : spot.dy;
+    return { x: spot.water ? 0 : spot.dx, y: dy, size };
   }
 
   function paint(ctx, h, target, reveal = 0) {
-    landscape(ctx, h);
-    for (const spot of [...spots].sort((a, b) => a.y - b.y)) {
+    const scene = target?.scene || scenes[0];
+    panorama(ctx,h,scene);
+    for (const spot of [...scene.spots].sort((a, b) => a.y - b.y)) {
       ctx.save();
       ctx.translate(spot.x * width, spot.y * h);
       if (spot === target?.spot && !reveal) {
@@ -171,21 +288,44 @@ window.Jurassic = (() => {
       spot.cover(ctx);
       ctx.restore();
     }
+    // Frame the clearing with overlapping sprays of leaves.
+    for(const side of [0,1]){
+      ctx.save();
+      ctx.translate(side*width,0);
+      if(side)ctx.scale(-1,1);
+      for(let i=0;i<10;i++){
+        const color=(scene===scenes[1]?['#713551','#a24449','#d86441']:['#114e46','#24715a','#519050'])[i%3];
+        ctx.save();
+        ctx.translate(i*14-10,0);
+        ctx.rotate(-.21-i*.081);
+        ctx.scale(1.1,1.12-i*.09);
+        shape(ctx,color,'M-20-35Q-31 28 0 116Q31 51 17-32Z');
+        shape(ctx,'#fff98b31','M0-2V116Q31 51 17-32Z');
+        ctx.restore();
+      }
+      ctx.restore();
+    }
     if (target && reveal) {
       const { spot, species } = target;
       const { x, y, size } = animalPosition(spot, species);
-      const revealedX = Math.min(width - 137, spot.x * width + x + 34 * reveal);
-      const revealedY = spot.y * h + y - 12 * reveal;
-      ellipse(ctx, '#fff1af82', revealedX, revealedY - 48, 132, 92);
-      Dinos.draw(ctx, revealedX, revealedY, size * (1 + .07 * reveal), species);
+      const revealedX = Math.min(width - 149, spot.x * width + x + 34 * reveal);
+      const revealedY = Math.max(198,spot.y * h + y - 18) - Math.sin(Math.PI*reveal)*34;
+      ctx.fillStyle='rgba(11,41,46,'+reveal*.24+')';
+      ctx.fillRect(0,0,width,h);
+      const light=ctx.createRadialGradient(revealedX,revealedY-74,32,revealedX,revealedY-74,194);
+      light.addColorStop(0,'#ffffce');
+      light.addColorStop(.64,'#ffeb9ccc');
+      light.addColorStop(1,'#fff8bf00');
+      ellipse(ctx,light,revealedX,revealedY-74,195,195);
+      Dinos.draw(ctx, revealedX, revealedY, size * (1 + .18 * reveal), species);
       for (let i = 0; i < 5; i++) {
-        const angle = .48 + i * .62;
-        const sx = revealedX + Math.cos(angle) * 132;
-        const sy = revealedY - Math.sin(angle) * 147;
+        const angle = .36 + i * .62 + .16 * reveal;
+        const sx = revealedX + Math.cos(angle) * (105 + 50 * reveal);
+        const sy = revealedY - Math.sin(angle) * (119 + 73 * reveal);
         shape(ctx, '#fff7c9', `M${sx} ${sy-9}l3 6 6 3-6 3-3 6-3-6-6-3 6-3Z`);
       }
     }
   }
 
-  return { width, spots, animalPosition, paint };
+  return { width, spots, scenes, animalPosition, paint };
 })();

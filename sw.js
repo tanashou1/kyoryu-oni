@@ -1,4 +1,4 @@
-const cacheName = 'kyoryu-oni-12';
+const cacheName = 'kyoryu-oni-13';
 const files = [
   './','index.html','chase.html','play.html','food.html','memory.html','find.html','explore.html',
   'park.css','memory.css','clear-v5.css','find-v8.css','explore-v6.css','app.js','clear-v5.js',

@@ -49,7 +49,7 @@ h1{color:#11605b;font-weight:1000;text-shadow:0 3px white}
 dialog{max-width:min(90%,420px);border:none;border-radius:26px;color:#155755;background:#fff9e7;line-height:1.7;padding:24px}
 dialog::backdrop{background:#093d4d88}
 dialog button{display:block;margin:auto;background:#ffdc58}
-@media(display-mode:standalone){#install{display:none}}
+@media(display-mode:standalone),(display-mode:fullscreen){#install{display:none}}
 @media(max-width:850px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){
  .app:has(.welcome){padding:18px 12px 30px}

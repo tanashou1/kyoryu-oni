@@ -31,3 +31,22 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   window.addEventListener('appinstalled', () => install.hidden = true);
 });
+
+// Navigation ends DOM fullscreen. Request it in the game document on the
+// first completed gesture, after any drag, and respect a subsequent exit.
+if (/Android/i.test(navigator.userAgent) && document.fullscreenEnabled &&
+    !matchMedia('(display-mode: fullscreen)').matches) {
+  document.addEventListener('DOMContentLoaded', () => {
+    if (document.querySelector('#levels')) return;
+    function enterPlay(event) {
+      if (!event.isTrusted || !event.isPrimary || event.button !== 0 ||
+          event.target.closest('header, a, dialog')) return;
+      document.removeEventListener('pointerup', enterPlay, true);
+      if (!document.fullscreenElement) {
+        // Some Android browsers disallow fullscreen. Keep the game playable.
+        document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(() => {});
+      }
+    }
+    document.addEventListener('pointerup', enterPlay, true);
+  });
+}

@@ -1,7 +1,7 @@
-const cacheName = 'kyoryu-oni-11';
+const cacheName = 'kyoryu-oni-12';
 const files = [
   './','index.html','chase.html','play.html','food.html','memory.html','find.html','explore.html',
-  'park.css','clear-v5.css','find-v8.css','explore-v6.css','app.js','clear-v5.js',
+  'park.css','memory.css','clear-v5.css','find-v8.css','explore-v6.css','app.js','clear-v5.js',
   'scene-layout-v5.js','wildlife-cg-v3.js','play-cg-v3.js','memory-v5.js','find-v8.js',
   'jurassic-v8.js','explore-v6.js','assets/dinosaurs-cg-v3.png',
   'app.webmanifest','rex-180.png','rex-192.png','rex-512.png'

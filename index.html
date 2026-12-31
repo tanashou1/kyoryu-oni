@@ -21,7 +21,7 @@
 <a class="card chase" href="chase.html?v=9" aria-label="おいかけっこで あそぶ"><canvas class="art" width="300" height="240" aria-hidden="true"></canvas><div class="copy"><h2>おいかけっこ</h2></div></a>
 <a class="card egg" href="play.html?game=egg&v=9" aria-label="たまご ぱかっで あそぶ"><canvas class="art" width="300" height="240" aria-hidden="true"></canvas><div class="copy"><h2>たまご ぱかっ</h2></div></a>
 <a class="card food" href="food.html?v=9" aria-label="もぐもぐ ごはんで あそぶ"><canvas class="art" width="300" height="240" aria-hidden="true"></canvas><div class="copy"><h2>もぐもぐ ごはん</h2></div></a>
-<a class="card memory" href="memory.html?v=9" aria-label="きょうりゅう あわせで あそぶ"><canvas class="art" width="300" height="240" aria-hidden="true"></canvas><div class="copy"><h2>えあわせ</h2></div></a>
+<a class="card memory" href="memory.html?v=12" aria-label="きょうりゅう あわせで あそぶ"><canvas class="art" width="300" height="240" aria-hidden="true"></canvas><div class="copy"><h2>えあわせ</h2></div></a>
 <a class="card find" href="find.html?v=10" aria-label="きょうりゅう どこかな？で あそぶ"><canvas class="art" width="300" height="240" aria-hidden="true"></canvas><div class="copy"><h2>どこかな？</h2></div></a>
 <a class="card tracks" href="explore.html?game=tracks&amp;v=9" aria-label="あしあと ぺたぺたで あそぶ"><canvas class="art" width="300" height="240" aria-hidden="true"></canvas><div class="copy"><h2>あしあと ぺたぺた</h2></div></a>
 <a class="card shadow" href="explore.html?game=shadow&amp;v=9" aria-label="きょうりゅう かげあわせで あそぶ"><canvas class="art" width="300" height="240" aria-hidden="true"></canvas><div class="copy"><h2>かげあわせ</h2></div></a>
@@ -39,7 +39,9 @@ function drawNewTile(ctx, index) {
       ctx.save();ctx.translate(x,120);ctx.rotate(angle);
       ctx.fillStyle='#a59d90';ctx.fillRect(-48,-65,96,130);
       ctx.fillStyle='#faf8f0';ctx.fillRect(-43,-60,86,120);
-      ctx.fillStyle='#a59d90';ctx.font='40px sans-serif';ctx.textAlign='center';ctx.fillText('✦',0,15);
+      ctx.fillStyle='#ffe0ae';
+      ctx.fillRect(-43,-60,86,120);
+      Dinos.draw(ctx,0,25,.35,Dinos.species[0]);
       ctx.restore();
     }
     return;

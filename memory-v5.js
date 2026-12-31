@@ -11,7 +11,7 @@ const palette = [
   ['#c1b06c', '#f8f0cf'], ['#ab9f93', '#ece7df'], ['#919bce', '#e5e8f9'],
   ['#bf9568', '#f2e2cc'], ['#8ebaa0', '#e0f1e8']
 ];
-let pairCount = 5;
+let pairCount = [2,5,8][level];
 let cards = [];
 let first = null;
 let locked = false;
@@ -19,7 +19,7 @@ let matched = 0;
 let pending = null;
 
 try {
-  const saved = Number(localStorage.getItem('dino-memory-pairs'));
+  const saved = Number(localStorage.getItem('dino-memory-pairs' + (level === 1 ? '' : level)));
   if ([2, 3, 4, 5, 6, 8, 10, 11].includes(saved)) pairCount = saved;
 } catch {}
 select.value = String(pairCount);
@@ -168,7 +168,7 @@ toggle.onclick = () => {
 };
 document.querySelector('#apply').onclick = () => {
   pairCount = Number(select.value);
-  try { localStorage.setItem('dino-memory-pairs', String(pairCount)); } catch {}
+  try { localStorage.setItem('dino-memory-pairs' + (level === 1 ? '' : level), String(pairCount)); } catch {}
   settings.hidden = true;
   toggle.setAttribute('aria-expanded', 'false');
   start();

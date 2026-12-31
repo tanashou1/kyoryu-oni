@@ -1,0 +1,62 @@
+/* Shared playroom */
+body {
+  min-height:100svh;color:#144e50;
+  background:
+    radial-gradient(ellipse 18vw 6vw at 8% 7%,#ffffff96 65%,transparent 66%),
+    radial-gradient(ellipse 15vw 5vw at 93% 13%,#ffffff92 65%,transparent 66%),
+    radial-gradient(ellipse 85% 21% at 20% 107%,#a9df91 99%,transparent),
+    radial-gradient(ellipse 84% 22% at 89% 106%,#d1ed91 99%,transparent),
+    linear-gradient(#bceffc,#fff9e7 55%);
+  background-attachment:fixed;
+  font-family:ui-rounded,'Hiragino Maru Gothic ProN','Yu Gothic',sans-serif;
+}
+h1{color:#11605b;font-weight:1000;text-shadow:0 3px white}
+.app header a,.app header button,#install,dialog button {
+  color:#155755;background:white;border:0;border-radius:24px;
+  box-shadow:0 4px #19696129;font-weight:800;text-decoration:none;
+}
+.app .world,#stage,#field,#board {box-shadow:0 6px #176d6124,0 11px 25px #16584513}
+#stage {outline:4px solid white;border-radius:26px}
+.app .go,#apply {background:#ffce4c;color:#573816;box-shadow:0 6px #e89536}
+.app .progress span{background:white;box-shadow:0 2px #245f5029}
+.app .progress :is(.done,.on){background:#ffab20;outline:2px solid white}
+#choices:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr));width:75%;margin:auto}
+[data-game=tracks] #choices:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,1fr);max-width:390px;width:100%;margin:auto}
+@media(min-width:451px){
+ [data-game=tracks] #choices:has(>:nth-child(6)){grid-template-columns:repeat(6,1fr)}
+}
+.app .track.next {background:#ffdc54;border-color:white;box-shadow:0 5px #ee992e}
+.choice:not(.track):not(.correct):not(.try-again){border-color:white;background:#fffaf0;border-radius:24px}
+.app #clue{border-radius:22px}
+/* Picture menu */
+.welcome{display:flex;align-items:center;justify-content:center;gap:12px}
+.welcome img{border:4px solid white;border-radius:45%;transform:rotate(-8deg);box-shadow:0 4px #19696129}
+.welcome h1{font-size:clamp(19px,5.6vw,44px);margin:0;letter-spacing:.015em}
+.welcome b{color:#d55128}
+#levels{display:flex;max-width:460px;margin:22px auto;background:#ffffffb8;padding:5px;border-radius:26px;gap:3px}
+#levels button,#install,dialog button{font:800 clamp(13px,3.6vw,17px) ui-rounded,sans-serif;cursor:pointer;touch-action:manipulation}
+#levels button{flex:1;padding:4px 0 7px;border:0;background:transparent;color:#235451;border-radius:22px}
+#levels span{display:block;font-size:14px;color:#b76a09;letter-spacing:2px}
+#levels [aria-pressed=true]{background:#14695e;color:white;box-shadow:0 3px #0a5145}
+#levels [aria-pressed=true] span{color:#ffdc58}
+.games{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.games .card{display:block;background:white;border:5px solid white;border-radius:26px;box-shadow:0 6px var(--rim),0 12px 20px #114c471a}
+.chase{--rim:#4fbcb1}.egg{--rim:#bd98dc}.food{--rim:#8ac64c}.memory{--rim:#f79a6a}
+.find{--rim:#55ba8a}.tracks{--rim:#f5b83c}.shadow{--rim:#929bea}
+.games .art{aspect-ratio:1.25;height:auto;min-height:0;border-radius:20px;object-fit:contain}
+.games .copy{padding:11px 0}
+.games h2{margin:0;font-size:clamp(14px,2vw,21px);letter-spacing:-.04em}
+#install,dialog button{padding:13px 20px;min-height:46px}
+dialog{max-width:min(90%,420px);border:none;border-radius:26px;color:#155755;background:#fff9e7;line-height:1.7;padding:24px}
+dialog::backdrop{background:#093d4d88}
+dialog button{display:block;margin:auto;background:#ffdc58}
+@media(display-mode:standalone){#install{display:none}}
+@media(max-width:850px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){
+ .app:has(.welcome){padding:18px 12px 30px}
+ .welcome img{width:48px;height:48px}
+ #levels{margin:15px auto}
+ .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 11px;max-width:490px}
+ .games .copy{padding:7px 0}
+ .games h2{font-size:clamp(13px,3.85vw,18px)}
+}

@@ -10,7 +10,7 @@ const ripple = document.querySelector('#ripple');
 const peek = document.querySelector('#peek');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const species = Dinos.species.filter(animal => animal.id === 'allo' || animal.id === 'stego');
-const roundCount = 3;
+const roundCount = [2,3,5][level];
 const zones = [
   { dx: 10, dy: -61, w: 270, h: 144 },
   { dx: 25, dy: -62, w: 270, h: 144 },
@@ -126,7 +126,7 @@ function beginRound() {
   });
   feedback.textContent = 'かくれた きょうりゅうは どこかな？';
   clearTimeout(hintTimer);
-  hintTimer = setTimeout(showHint, 8000);
+  hintTimer = setTimeout(showHint, [3000,8000,14000][level]);
   layout();
 }
 
@@ -164,7 +164,7 @@ function miss(event) {
   if (event.detail) showRipple((event.clientX - rect.left) * scale, (event.clientY - rect.top) * scale);
   feedback.textContent = 'まだ かくれてるよ';
   misses++;
-  if (misses >= 2) showHint();
+  if (misses >= [1,2,4][level]) showHint();
 }
 
 function discover(keyboard) {

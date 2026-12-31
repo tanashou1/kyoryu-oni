@@ -1,11 +1,11 @@
 'use strict';
 
 const modes = {
-  tracks: { title: 'あしあと ぺたぺた', hint: 'ひかる あしあとを ぽん', goal: 5 },
-  shadow: { title: 'きょうりゅう かげあわせ', hint: 'この かげは どれ？', goal: 3 }
+  tracks: { title: 'あしあと ぺたぺた', hint: 'ひかる あしあとを ぽん', goal: [3,5,6][level] },
+  shadow: { title: 'きょうりゅう かげあわせ', hint: 'この かげは どれ？', goal: [2,3,5][level] }
 };
 const mode = new URLSearchParams(location.search).get('game');
-if (!Object.hasOwn(modes, mode)) location.replace('find.html?v=8');
+if (!Object.hasOwn(modes, mode)) location.replace('find.html?v=9');
 const game = mode === 'tracks' ? 'tracks' : 'shadow';
 const { title, hint, goal } = modes[game];
 const stage = document.querySelector('#stage');
@@ -114,7 +114,7 @@ function showChoices() {
   clue.setAttribute('aria-label', 'さがす きょうりゅうの かげ');
   picture(clue, animal, true);
 
-  const options = shuffle([animal, ...shuffle(pool.filter(item => item !== animal)).slice(0, 2)]);
+  const options = shuffle([animal, ...shuffle(pool.filter(item => item !== animal)).slice(0, level === 0 ? 1 : 2)]);
   for (const option of options) {
     const button = document.createElement('button');
     button.className = 'choice';
@@ -164,6 +164,10 @@ function showTracks() {
     };
     choices.append(button);
     tracks.push(button);
+  }
+  if (level === 2) {
+    const order = shuffle([0,1,2,3,4,5]);
+    tracks.forEach((button,i) => button.style.order = order[i]);
   }
   highlight();
 }
